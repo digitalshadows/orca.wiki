@@ -34,7 +34,14 @@ for each domain that is discovered by this method, the tool will prompt you if y
 Discovered domain: tesla.com
 Accept domain? [y/N]:```
 
+At any time you can view which assets are loaded into the database:
 
+```+----------+-----------+--------+--------+----------------------+----------+----------------------------+
+| Asset ID | Value     | Type   | Origin | Infrastructure Check | Verified | Insert Time                |
++----------+-----------+--------+--------+----------------------+----------+----------------------------+
+| 1        | tesla.com | domain | cli    | False                | False    | 2019-07-16 15:57:22.147912 |
++----------+-----------+--------+--------+----------------------+----------+----------------------------+
+```
 
 # Enum
 Once asset data has been loaded into the database, additional information about those assets can be discovered.
