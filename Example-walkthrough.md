@@ -28,12 +28,13 @@ In the case where you have only a target's name, but no domains, you can use the
 
 for each domain that is discovered by this method, the tool will prompt you if you wish to save the domain to the asset data in the database, for example:
 
-```[?] Starting Google scraping for domains for tesla
+```
+[?] Starting Google scraping for domains for tesla
 [!] Found 12 from Google
 
 Discovered domain: tesla.com
-Accept domain? [y/N]:```
-
+Accept domain? [y/N]:
+```
 At any time you can view which assets are loaded into the database:
 
 ```
