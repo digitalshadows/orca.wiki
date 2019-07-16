@@ -4,6 +4,8 @@ Orca is centered around a "project" which is the collection of all the informati
 
 Let's get started!
 
+# Add
+
 In order to perform an effective recon task, we need some initial information about the target. The Orca calls this "asset data". In order to get going we need to add some asset data.
 
 We can either:
@@ -12,7 +14,27 @@ We can either:
 3. Add asset data from Domain Tools, specifically a CSV export from a reverse WHOIS search, e.g., ```orca-recon add import_domaintools -i tesla.csv tesla```
 
 We can add assets of different types: 
-* domains, e.g., tesla.com
-* IP addresses, e.g., 8.8.8.8
-* hostnames, e.g., ftp.tesla.com
-* CIDR prefixes, e.g., 205.234.27.192/26
+* domains, e.g., ```tesla.com```
+* IP addresses, e.g., ```8.8.8.8```
+* hostnames, e.g., ```ftp.tesla.com```
+* CIDR prefixes, e.g., ```205.234.27.192/26```
+
+# Discover
+
+In the case where you have only a target's name, but no domains, you can use the two Discover modules to attempt to find domains related to a target:
+
+1. Discover domains related to a target via a Google search, e.g., ```orca-recon discover domains_google tesla -o tesla``` 
+2. Discover domains related to a target via a SHODAN search, e.g., ```orca-recon discover domains_shodan tesla -o tesla```
+
+for each domain that is discovered by this method, the tool will prompt you if you wish to save the domain to the asset data in the database, for example:
+
+```[?] Starting Google scraping for domains for tesla
+[!] Found 12 from Google
+
+Discovered domain: tesla.com
+Accept domain? [y/N]:```
+
+
+
+# Enum
+Once asset data has been loaded into the database, additional information about those assets can be discovered.
