@@ -4,6 +4,10 @@ Orca is centered around a "project" which is the collection of all the informati
 
 Let's get started!
 
+Before the fun begins, you need to:
+* Initialize the SHODAN API access with your key, e.g., ```orca-recon init <API KEY>```
+* Initialize the PyASN db which contains Autonomous System ownership information. This will be done automatically when Orca starts if Orca does not detect the PyASN database on start-up.
+
 # Add
 
 In order to perform an effective recon task, we need some initial information about the target. The Orca calls this "asset data". In order to get going we need to add some asset data.
@@ -35,6 +39,41 @@ for each domain that is discovered by this method, the tool will prompt you if y
 Discovered domain: tesla.com
 Accept domain? [y/N]:
 ```
+If you want to see the assets that you have added, you can review the contents by using the commands in the "Explore" command group.
+
+# Enum
+Once asset data has been loaded into the database, additional information about those assets can be discovered. If you have added target domains as asset data, the first natural step is discover subdomains (in this case, hostnames) associated with the target's domains:
+
+1. Enumerate subdomains with DNS Dumpster,e.g., ```orca-recon enum subdomains_dumpster tesla```
+2. Enumerate subdomains with Certificate Transparency logs (via crt.sh), e.g., ```orca-recon enum subdomains_crtsh tesla```
+
+Once subdomains (hostnames) have been added, they can be looked up in SHODAN. 
+For example, ```orca-recon enum services_shodan tesla```
+
+This will take all the IP addresses associated with the subdomains (hostnames) that you have discovered, look up the results in SHODAN and store the results in the database.
+
+In addition to the standard information about ports and services, Orca will also collect the CVE information if provided by SHODAN, for example:
+
+```
+IP Address - 45.33.49.119 [ack.nmap.org]
+       Ports: 25,443,80,22
+     Modules: smtp,https,http,ssh
+   AS Number: AS63949
+    Netblock: 45.33.49.0/24
+Organization: Linode, LLC
+     Country: USA
+         CPE: smtp:cpe:/a:postfix:postfix,https:cpe:/a:apache:http_server:2.4.6,http:cpe:/a:apache:http_server:2.4.6
+               CVE-2014-0117 [CVSS: 4.3 - Module: https]: "The mod_proxy module in the Apache HTTP Server 2.4.x before 2.4.10, when a reverse proxy is enabled, allows remote attackers..."                        
+               CVE-2014-0118 [CVSS: 4.3 - Module: https]: "The deflate_in_filter function in mod_deflate.c in the mod_deflate module in the Apache HTTP Server before 2.4.10, when..."                             
+               CVE-2016-0736 [CVSS: 5.0 - Module: https]: "In Apache HTTP Server versions 2.4.0 to 2.4.23, mod_session_crypto was encrypting its data/cookie using the configured..."                              
+               CVE-2015-3185 [CVSS: 4.3 - Module: https]: "The ap_some_auth_required function in server/request.c in the Apache HTTP Server 2.4.x before 2.4.14 does not consider that a..."
+```
+
+This information can be used to discover publicly available exploits for certain CVEs through the CVE-Search tool.
+
+
+# Explore
+
 At any time you can view which assets are loaded into the database:
 
 ```
@@ -44,6 +83,3 @@ At any time you can view which assets are loaded into the database:
 | 1        | tesla.com | domain | cli    | False                | False    | 2019-07-16 15:57:22.147912 |
 +----------+-----------+--------+--------+----------------------+----------+----------------------------+
 ```
-
-# Enum
-Once asset data has been loaded into the database, additional information about those assets can be discovered.
