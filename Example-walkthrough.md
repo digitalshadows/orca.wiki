@@ -1,6 +1,4 @@
-Welcome to the orca wiki!
-
-Example walkthrough
+# Example walkthrough
 
 The Orca has plenty of contextual help, so please refer to it with the -h or --help option if you get stuck. If you have enabled tab completion, then that's also a bit of a life saver!
 
@@ -13,4 +11,10 @@ In order to perform an effective recon task, we need some initial information ab
 We can either:
 1. Add asset data from the command line, e.g., ```orca-recon add from_cli tesla -d tesla.com```
 2. Add asset data from a file, e.g., ```orca-recon add import_asset_file tesla -f tesla.txt -t domain```
-3. Add asset data from Domain Tools, specifically a CSV export from a reverse WHOIS search
+3. Add asset data from Domain Tools, specifically a CSV export from a reverse WHOIS search, e.g., ```orca-recon add import_domaintools -i tesla.csv tesla```
+
+We can add assets of different types: 
+* domains, e.g., tesla.com
+* IP addresses, e.g., 8.8.8.8
+* hostnames, e.g., ftp.tesla.com
+* CIDR prefixes, e.g., 205.234.27.192/26
