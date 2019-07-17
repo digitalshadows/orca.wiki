@@ -98,11 +98,11 @@ At any time you can view which assets are loaded into the database. There are th
 1. Asset data table: this table contains the assets which have been added by the operator, this can be queried by ```orca explore show_assets paypal```
 
 ```
-+----------+-----------+--------+--------+----------------------+----------+----------------------------+
-| Asset ID | Value     | Type   | Origin | Infrastructure Check | Verified | Insert Time                |
-+----------+-----------+--------+--------+----------------------+----------+----------------------------+
-| 1        | tesla.com | domain | cli    | False                | False    | 2019-07-16 15:57:22.147912 |
-+----------+-----------+--------+--------+----------------------+----------+----------------------------+
++----------+------------+--------+--------+----------------------+----------+----------------------------+
+| Asset ID | Value      | Type   | Origin | Infrastructure Check | Verified | Insert Time                |
++----------+------------+--------+--------+----------------------+----------+----------------------------+
+| 1        | paypal.com | domain | cli    | False                | False    | 2019-07-16 15:57:22.147912 |
++----------+------------+--------+--------+----------------------+----------+----------------------------+
 ```
 
 2. Host data table: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts paypal```
