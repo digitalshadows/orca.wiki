@@ -42,10 +42,16 @@ Accept domain? [y/N]:
 If you want to see the assets that you have added, you can review the contents by using the commands in the "Explore" command group.
 
 # Enum
-Once asset data has been loaded into the database, additional information about those assets can be discovered. If you have added target domains as asset data, the first natural step is discover subdomains (in this case, hostnames) associated with the target's domains:
+Once asset data has been loaded into the database, additional information about those assets can be discovered. If you have added target domains as asset data.
+
+## Enumerating subdomains (hostnames)
+
+The first natural step is discover subdomains (in this case, hostnames) associated with the target's domains:
 
 1. Enumerate subdomains with DNS Dumpster,e.g., ```orca-recon enum subdomains_dumpster tesla```
 2. Enumerate subdomains with Certificate Transparency logs (via crt.sh), e.g., ```orca-recon enum subdomains_crtsh tesla```
+
+## Enumerating services with SHODAN
 
 Once subdomains (hostnames) have been added, they can be looked up in SHODAN. 
 For example, ```orca-recon enum services_shodan tesla```
@@ -71,6 +77,19 @@ Organization: Linode, LLC
 
 This information can be used to discover publicly available exploits for certain CVEs through the CVE-Search tool.
 
+## Enumerating DNS information
+
+Orca can lookup DNS information related to a domain or all subdomains (hostnames) that have been discovered, for example:
+
+```orca-recon enum dns_db nmap```
+
+this give you the DNS information about the domains that you have gathered. This can be useful for identifying which cloud providers are being used by the target for security services, email, marketing, etc.
+
+You can discover the DNS records for all the subdomains (hostnames) that have been discovered too, for example:
+
+```orca-recon enum dns_db paypal -a```
+
+which will look up all DNS records for all subdomains. This is a particularly useful technique for discovering CNAME records for hosts which can reveal which service is actually being used to implement a particular system, such as SSO.
 
 # Explore
 
