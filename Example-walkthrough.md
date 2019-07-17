@@ -95,7 +95,7 @@ which will look up all DNS records for all subdomains. This is a particularly us
 
 At any time you can view which assets are loaded into the database. There are three main database tables which the Orca uses to store its data. 
 
-1. Asset data table: this table contains the assets which have been added by the operator, this can be queried by ```orca explore show_assets paypal```
+1. **Asset data table**: this table contains the assets which have been added by the operator, this can be queried by ```orca explore show_assets paypal```
 
 ```
 +----------+------------+--------+--------+----------------------+----------+----------------------------+
@@ -105,7 +105,7 @@ At any time you can view which assets are loaded into the database. There are th
 +----------+------------+--------+--------+----------------------+----------+----------------------------+
 ```
 
-2. Host data table: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts paypal```
+2. **Host data table**: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts paypal```
 
 ```
 +Hosts Data-----------------+----------------------------------------------+---------------------------------------------------+----------+-----------+------------------+
@@ -121,7 +121,7 @@ At any time you can view which assets are loaded into the database. There are th
 +---------+-----------------+----------------------------------------------+---------------------------------------------------+----------+-----------+------------------+
 ```
 
-3. SHODAN data table, this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca explore show_shodan paypal```
+3. **SHODAN data table**: this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca explore show_shodan paypal```
 
 ```
 +[ Host - 66.211.169.157]------------------------+
