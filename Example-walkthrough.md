@@ -95,7 +95,7 @@ which will look up all DNS records for all subdomains. This is a particularly us
 
 At any time you can view which assets are loaded into the database. There are three main database tables which the Orca uses to store its data. 
 
-1. **Asset data table**: this table contains the assets which have been added by the operator, this can be queried by ```orca explore show_assets paypal```
+1. **Asset data table**: this table contains the assets which have been added by the operator, this can be queried by ```orca-recon explore show_assets paypal```
 
 ```
 +----------+------------+--------+--------+----------------------+----------+----------------------------+
@@ -105,7 +105,7 @@ At any time you can view which assets are loaded into the database. There are th
 +----------+------------+--------+--------+----------------------+----------+----------------------------+
 ```
 
-2. **Host data table**: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts paypal```
+2. **Host data table**: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca-recon explore show_hosts paypal```
 
 ```
 +Hosts Data-----------------+----------------------------------------------+---------------------------------------------------+----------+-----------+------------------+
@@ -121,7 +121,7 @@ At any time you can view which assets are loaded into the database. There are th
 +---------+-----------------+----------------------------------------------+---------------------------------------------------+----------+-----------+------------------+
 ```
 
-3. **SHODAN data table**: this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca explore show_shodan paypal```
+3. **SHODAN data table**: this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca-recon explore show_shodan paypal```
 
 ```
 +[ Host - 66.211.169.157]------------------------+
@@ -149,3 +149,35 @@ At any time you can view which assets are loaded into the database. There are th
 |               |      |      | charset=ISO-8859-1  DC: phx-origin-history-1.paypal.com                                              |
 +---------------+------+------+------------------------------------------------------------------------------------------------------+
 ```
+
+## Project management
+
+Projects can be listed with the ```orca-recon explore list_projects``` command and projects can be deleted with the ```orca-recon explore delete_project paypal``` command
+
+## Tagging
+
+Orca has a comprehensive rules library which can be used for tagging the results that have collected, for example:
+
+```orca-recon explore tag_results paypal```
+
+The rules library contains rules for detecting many types of systems, such as load balancers, VPN appliances and more.
+
+## CSV Export
+
+If you wish to export from Orca into CSV, you can supply the ```-o csv``` option to one of the ```show_``` commands, e.g., ```orca-recon explore show_hosts paypal -o csv```
+
+```
+Host ID,IP Address,Hostname,Shodan Hostname,Asset ID,In Shodan,Host Data Origin
+2,216.113.171.71,www.stage2mb100.paypal.com,N/A,1,False,dnsdumpster
+3,216.113.171.91,www.stage2mb110.paypal.com,N/A,1,False,dnsdumpster
+4,216.113.171.202,api.stage2mobile10.paypal.com,N/A,1,False,dnsdumpster
+5,216.113.171.114,www.stage2mobile10.paypal.com,N/A,1,False,dnsdumpster
+6,173.0.84.15,slc-a-origin-ipnpb-1.paypal.com,N/A,1,False,dnsdumpster
+```
+# Export
+
+Orca supports exporting the results of a project as an XLSX file for further processing in Microsoft Excel, for example:
+
+```orca-recon export file_xlsx --filename /tmp/paypal.xlsx paypal```
+
+The filename option is mandatory. Once the XLSX file can be generated, it can be opened in Microsoft Excel or Libreoffice Calc.
