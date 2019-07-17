@@ -96,8 +96,6 @@ which will look up all DNS records for all subdomains. This is a particularly us
 At any time you can view which assets are loaded into the database. There are three main database tables which the Orca uses to store its data. 
 
 1. Asset data table: this table contains the assets which have been added by the operator, this can be queried by ```orca explore show_assets paypal```
-2. Host data table: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts```
-3. SHODAN data table, this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca explore show_shodan```
 
 ```
 +----------+-----------+--------+--------+----------------------+----------+----------------------------+
@@ -105,4 +103,62 @@ At any time you can view which assets are loaded into the database. There are th
 +----------+-----------+--------+--------+----------------------+----------+----------------------------+
 | 1        | tesla.com | domain | cli    | False                | False    | 2019-07-16 15:57:22.147912 |
 +----------+-----------+--------+--------+----------------------+----------+----------------------------+
+```
+
+2. Host data table: this table contains the subdomains (hostnames) that have been discovered by the operator, this can be queried by ```orca explore show_hosts paypal```
+
+```
++[ Host - 66.211.169.157]------------------------+
+| Shodan Updated | 2019-07-02 16:19:57           |
+| Date Added     | 2019-07-17 00:00:00           |
+| Hostnames      | phx-origin-history.paypal.com |
+|                | origin-history.paypal.com     |
+| Ports          | 443                           |
+| Net Range      | 66.211.168.0/22               |
+| ASN            | AS17012                       |
+| Netname        | PayPal                        |
+| Country        | USA                           |
+| Shodan Modules | https                         |
++----------------+-------------------------------+
++[ Services - 66.211.169.157 ]+------------------------------------------------------------------------------------------------------+
+| Shodan Module | Port | CPEs | Banner                                                                                               |
++---------------+------+------+------------------------------------------------------------------------------------------------------+
+| https         | 443  | None | HTTP/1.1 302 Found  Date: Tue, 02 Jul 2019 16:19:56 GMT  Server: Apache  X-Frame-Options: SAMEORIGIN |
+|               |      |      | Set-Cookie: cwrClyrK4LoCV1fydGbAxiNL6iG=MM_U2UF3NH7P3yVwShMQLhLtGKR4jG1YI6g0KZjfkHWxc30CUJlNADY0sYca |
+|               |      |      | Mw8-R6TMqOLecoTTaSZDJgWfpKEpT-dmgXXuG1I7Tz5hJvj4zdu6b6IsxJJsxEa36dXkLu4JcEL_CNSRwm21HxADW02CeITn-    |
+|               |      |      | agYAD4W7OLdqZYaY5TgmSwbqVrqhF7pn2MM0NzluaV0_CdtSp1YaH-67oEDxlR_PYLuRz0QpGfacpJy90BYnyEfZLsSB6a;      |
+|               |      |      | domain=.paypal.com; path=/; Secure; HttpOnly  Set-Cookie: cookie_check=yes; expires=Fri, 29-Jun-2029 |
+|               |      |      | 16:19:57 GMT; domain=.paypal.com; path=/; Secure; HttpOnly  Location: https://www.paypal.com/cgi-    |
+|               |      |      | bin/webscr  X-Cnection: close  Transfer-Encoding: chunked  Content-Type: text/plain;                 |
+|               |      |      | charset=ISO-8859-1  DC: phx-origin-history-1.paypal.com                                              |
++---------------+------+------+------------------------------------------------------------------------------------------------------+
+```
+
+3. SHODAN data table, this table contains the information gathered from SHODAN by the operator, this can be queried by ```orca explore show_shodan paypal```
+
+```
++[ Host - 66.211.169.157]------------------------+
+| Shodan Updated | 2019-07-02 16:19:57           |
+| Date Added     | 2019-07-17 00:00:00           |
+| Hostnames      | phx-origin-history.paypal.com |
+|                | origin-history.paypal.com     |
+| Ports          | 443                           |
+| Net Range      | 66.211.168.0/22               |
+| ASN            | AS17012                       |
+| Netname        | PayPal                        |
+| Country        | USA                           |
+| Shodan Modules | https                         |
++----------------+-------------------------------+
++[ Services - 66.211.169.157 ]+------------------------------------------------------------------------------------------------------+
+| Shodan Module | Port | CPEs | Banner                                                                                               |
++---------------+------+------+------------------------------------------------------------------------------------------------------+
+| https         | 443  | None | HTTP/1.1 302 Found  Date: Tue, 02 Jul 2019 16:19:56 GMT  Server: Apache  X-Frame-Options: SAMEORIGIN |
+|               |      |      | Set-Cookie: cwrClyrK4LoCV1fydGbAxiNL6iG=MM_U2UF3NH7P3yVwShMQLhLtGKR4jG1YI6g0KZjfkHWxc30CUJlNADY0sYca |
+|               |      |      | Mw8-R6TMqOLecoTTaSZDJgWfpKEpT-dmgXXuG1I7Tz5hJvj4zdu6b6IsxJJsxEa36dXkLu4JcEL_CNSRwm21HxADW02CeITn-    |
+|               |      |      | agYAD4W7OLdqZYaY5TgmSwbqVrqhF7pn2MM0NzluaV0_CdtSp1YaH-67oEDxlR_PYLuRz0QpGfacpJy90BYnyEfZLsSB6a;      |
+|               |      |      | domain=.paypal.com; path=/; Secure; HttpOnly  Set-Cookie: cookie_check=yes; expires=Fri, 29-Jun-2029 |
+|               |      |      | 16:19:57 GMT; domain=.paypal.com; path=/; Secure; HttpOnly  Location: https://www.paypal.com/cgi-    |
+|               |      |      | bin/webscr  X-Cnection: close  Transfer-Encoding: chunked  Content-Type: text/plain;                 |
+|               |      |      | charset=ISO-8859-1  DC: phx-origin-history-1.paypal.com                                              |
++---------------+------+------+------------------------------------------------------------------------------------------------------+
 ```
