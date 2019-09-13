@@ -14,7 +14,7 @@ In order to perform an effective recon task, we need some initial information ab
 
 We can either:
 1. Add asset data from the command line, e.g., ```orca-recon add from_cli tesla -d tesla.com```
-2. Add asset data from a file, e.g., ```orca-recon add import_asset_file tesla -f tesla.txt -t domain```
+2. Add asset data from a file, e.g., ```orca-recon add from_file tesla -f tesla.txt -t domain```
 3. Add asset data from Domain Tools, specifically a CSV export from a reverse WHOIS search, e.g., ```orca-recon add import_domaintools -i tesla.csv tesla```
 
 We can add assets of different types: 
